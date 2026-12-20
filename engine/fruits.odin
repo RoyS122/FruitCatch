@@ -78,7 +78,6 @@ FruitUpdate :: proc(gs: ^GlobalGameState, f: ^Fruit) {
 		f.kill_timer = 0.5;
 	}
 
-	fmt.println(f.velocity)
 	f.position += f.velocity * gs.dt
 };
 

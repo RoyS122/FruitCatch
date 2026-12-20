@@ -21,13 +21,15 @@ AnimState :: struct {
 	frame: int,
 }
 
-InitAtlas :: proc (text_path: cstring) -> (a: Atlas) {
-	a.texture = rl.LoadTexture(text_path)
+InitAtlas :: proc(data: []u8) -> (a: Atlas) {
+	img := rl.LoadImageFromMemory(".png", raw_data(data), i32(len(data)))
+	a.texture = rl.LoadTextureFromImage(img)
+	rl.UnloadImage(img)
+
 	a.anims = make(map[string]Animation)
 	// rl.SetTextureFilter(a.texture, .POINT)
 	return
 }
-
 DestroyAtlas :: proc(atlas: ^Atlas) {
 	rl.UnloadTexture(atlas.texture)
 	delete(atlas.anims)

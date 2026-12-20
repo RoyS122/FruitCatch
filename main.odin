@@ -4,6 +4,8 @@ import e "engine"
 import m"menus"
 import rl "vendor:raylib"
 
+TS_FRUITCATCH_PNG :: #load("assets/ts_fruitcatch.png")
+
 main :: proc() {
 
 	gamestate := e.GlobalGameState{
@@ -19,7 +21,7 @@ main :: proc() {
 
 	gamestate.atlas = make(map[string]e.Atlas);
 
-	gamestate.atlas["W0"] = e.InitAtlas("assets/ts_fruitcatch.png")
+	gamestate.atlas["W0"] = e.InitAtlas(TS_FRUITCATCH_PNG)
 	e.AddAnimation(&gamestate.atlas["W0"], e.Animation{{0, 32}, {16, 16}, 1, 1, false}, "fruit0_fall");
 	e.AddAnimation(&gamestate.atlas["W0"], e.Animation{{16, 32}, {16, 16}, 7, 0.5/7, false}, "fruit0_splash");
 

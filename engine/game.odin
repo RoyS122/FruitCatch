@@ -5,12 +5,6 @@ import "core:fmt"
 
 GameUpdate :: proc (gs: ^GlobalGameState) {
 
-	if(gs.currentlevel.running == false) {
-		if (rl.IsKeyPressed(.SPACE)) {
-			StartRound(&gs.currentlevel);
-		}
-		return;
-	};
 
 	gs.currentlevel.round_clock += gs.dt;
 
@@ -106,7 +100,7 @@ GameDraw :: proc (gs: ^GlobalGameState) {
 	}
 	rl.EndMode2D();
 
-	if(gs.currentlevel.running) {
+	if(gs.state == .Running) {
 		clock := fmt.ctprintf("Time : %f", gs.currentlevel.round_clock);
 		score := fmt.ctprintf("Score : %d", gs.currentlevel.score);
 

@@ -45,11 +45,22 @@ Level :: struct {
 	screen_shake_speed: f32,
 	next_shake: f32,
 
-	zoom_in_duration: f32,
+	base_camera_zoom: f32,
+	zoom_effect_duration: f32,
+	zoom_back_duration: f32,
+	zoom_strength: f32,
+
+	popup_place: [2]f32,
+	popup_streak: f32,
+	popup_perfect_catch: f32,
 }
 
 
 StartRound :: proc (l: ^Level) {
 	l.running = true;
 	l.nextfruit = rand.float32_range(1, 3);
+	l.gravity_mult = 1;
+	l.score = 0;
+	l.round_clock = 0;
+
 }

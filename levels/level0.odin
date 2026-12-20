@@ -19,6 +19,7 @@ InitLevel0 :: proc (gs: ^e.GlobalGameState) -> (l: e.Level) {
 		target = {0, l.floor - e.GetPlayerSpriteSize(&l.player).y}
 	}
 	l.base_camera_offset = { f32(gs.window_size.x) / 2.0 , f32(gs.window_size.y) * 0.7};
+	l.base_camera_zoom = 2;
 	l.targeted_level_duration = 20
 	l.round = 0;
 	l.max_added_per_round = 2;
@@ -49,12 +50,24 @@ InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32, l: ^e.Level) -> (tms: []e.Til
 
 	off: [2]i32 = {2, 2} // Warn
 
+	floorlvl: int = 19;
+
 	tms[0].tiles = make([][]i32, tms[0].mapsize.y)
+
 	for _, y in tms[0].tiles {
 		tms[0].tiles[y] = make([]i32, tms[0].mapsize.x)
 		for _, x in tms[0].tiles[y]{
 			if( i32(x) > mapsize.x / 3 && i32(x) <= mapsize.x /3 * 2) {
-				tms[0].tiles[y][x] = 5;
+				if(y < floorlvl) {
+					tms[0].tiles[y][x] = 5;
+				}else{
+					if y == floorlvl {
+						tms[0].tiles[y][x] = rand.int32_range(6, 8);
+					}else{
+						tms[0].tiles[y][x] = 8;
+					}
+				}
+
 			}else{
 				tms[0].tiles[y][x] = -1;
 			}
@@ -65,7 +78,7 @@ InitMap :: proc (atlas: ^e.Atlas, mapsize: [2]i32, l: ^e.Level) -> (tms: []e.Til
 	for _, y in tms[1].tiles {
 		tms[1].tiles[y] = make([]i32, tms[1].mapsize.x)
 		for _, x in tms[1].tiles[y]{
-			if( i32(x) <= mapsize.x / 3 || i32(x) > mapsize.x /3 * 2) {
+			if( i32(x) - 1 <= mapsize.x / 3 || i32(x) + 1> mapsize.x /3 * 2) {
 				tms[1].tiles[y][x] = 4;
 			}else{
 				tms[1].tiles[y][x] = -1;

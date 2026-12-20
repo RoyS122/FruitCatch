@@ -8,7 +8,7 @@ main :: proc() {
 
 	gamestate := e.GlobalGameState{
 		window_size = {1200, 600},
-		target_fps = 200,
+		target_fps = 120,
 	}
 
 
@@ -48,9 +48,11 @@ main :: proc() {
 			m.MainMenuDraw(&gamestate)
 		case .Running:
 			e.GameDraw(&gamestate)
+		case .GameOver:
+			m.GameOverMenuDraw(&gamestate)
 		}
 
-		rl.DrawFPS(10, 10)
+
 		rl.EndDrawing()
 	}
 	e.Save(&gamestate);

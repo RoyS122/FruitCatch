@@ -17,6 +17,9 @@ Player :: struct {
 	jumpstrength: f32,
 	weight: f32,
 
+	slow_duration: f32,
+	slow_factor: f32,
+
 	catchbox: rl.Rectangle,
 	perfectcactchbox: rl.Rectangle,
 
@@ -31,13 +34,17 @@ PlayerInit :: proc(a: ^Atlas) -> (p: Player){
 	p.anim_state.name = "player_run";
 	p.jumpstrength = 300;
 	p.weight = 200;
-	p.catchbox = {0, 0, p.atlas.anims[p.anim_state.name].frame_size.x, 4}
-	p.perfectcactchbox = {p.atlas.anims[p.anim_state.name].frame_size.x / 3, 0, p.atlas.anims[p.anim_state.name].frame_size.x / 3, 4}
+	p.catchbox = {3, 2, p.atlas.anims[p.anim_state.name].frame_size.x - 3, 5}
+	p.perfectcactchbox = {p.atlas.anims[p.anim_state.name].frame_size.x / 5 * 2, 2, p.atlas.anims[p.anim_state.name].frame_size.x / 5, 5}
 	return
 };
 
 PlayerUpdate:: proc(gs: ^GlobalGameState, p: ^Player) {
-
+	if(p.slow_duration > 0) {
+		p.slow_duration -= gs.dt;
+	}else{
+		p.slow_factor = 1;
+	}
 	if(gs.currentlevel.floor > p.position.y + p.atlas.anims[p.anim_state.name].frame_size.y) {
 		p.velocity.y += gs.currentlevel.gravity * gs.currentlevel.gravity_mult * (1 + p.weight / 100) * gs.dt;
 		p.grounded = false
@@ -69,7 +76,7 @@ PlayerUpdate:: proc(gs: ^GlobalGameState, p: ^Player) {
 		p.jumpbuff -= gs.dt;
 	};
 
-	p.velocity.x = p.nominal_speed * dir.x;
+	p.velocity.x = p.nominal_speed * dir.x * (1 / p.slow_factor);
 	p.position += p.velocity * gs.dt;
 
 	if(p.velocity == {0, 0}) {

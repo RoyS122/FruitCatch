@@ -38,15 +38,30 @@ FruitUpdate :: proc(gs: ^GlobalGameState, f: ^Fruit) {
 	p: ^Player = &gs.currentlevel.player;
 	checkboxes: [3]rl.Rectangle =  {{p.position.x + p.perfectcactchbox.x, p.position.y + p.perfectcactchbox.y, p.perfectcactchbox.width, p.perfectcactchbox.height},{p.position.x + p.catchbox.x, p.position.y + p.catchbox.y, p.catchbox.width, p.catchbox.y}, {f.position.x, f.position.y, f.hitbox.width, f.hitbox.height}}
 	if (rl.CheckCollisionRecs(checkboxes[0], checkboxes[2])){
-		gs.currentlevel.score += i32(f.weight) * gs.currentlevel.streak * 5;
+		gs.currentlevel.score += i32(f.weight) * ( 1 + gs.currentlevel.streak )  * 5;
 		gs.currentlevel.streak += 1;
+		if (gs.currentlevel.streak > 1) {
+			gs.currentlevel.popup_streak = 0.4
+
+		}
+
+		gs.currentlevel.popup_perfect_catch = 0.4;
+		gs.currentlevel.popup_place = f.position;
+		p.slow_duration = 0.1;
+		p.slow_factor = 3;
+
 		f.to_kill = true;
 		return;
 	}
 
 	if (rl.CheckCollisionRecs(checkboxes[1], checkboxes[2])) {
-		gs.currentlevel.score += i32(f.weight) * gs.currentlevel.streak;
+		gs.currentlevel.score += i32(f.weight) * ( 1 + gs.currentlevel.streak );
 		gs.currentlevel.streak += 1;
+		if (gs.currentlevel.streak > 1) {
+			gs.currentlevel.popup_streak = 0.4
+		}
+		p.slow_duration = 0.1;
+		p.slow_factor = 3;
 		f.to_kill = true;
 		return;
 	}
